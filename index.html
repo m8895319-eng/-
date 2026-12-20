@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100c">
+  <title>ЖДФ — статистика дворового футбола</title>
+  <style>
+    :root {
+      --bg:#07100c; --panel:#0c1710; --panel-2:#101d14; --line:rgba(232,248,232,.11);
+      --text:#f1f6ef; --muted:#94a497; --muted-2:#637569; --lime:#c0f257; --lime-2:#a9df3f;
+      --blue:#75b7ff; --red:#ff8074; --amber:#f6c76a; --radius:22px;
+      --shadow:0 20px 60px rgba(0,0,0,.24);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:radial-gradient(900px 600px at 85% -8%,rgba(82,132,54,.17),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(22,96,69,.13),transparent 58%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none} button,input{font:inherit} button{color:inherit}
+    .wrap{width:min(1220px,calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(7,16,12,.88);backdrop-filter:blur(16px)}
+    .topbar-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.04em;font-size:17px;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:#0a160a;font-size:14px;font-weight:1000;box-shadow:0 0 26px rgba(192,242,87,.22)}
+    .brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:750;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#aab7ac;font-size:13px;font-weight:650}
+    .navlinks a:hover{color:var(--lime)}
+    .channel-link{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:750;background:rgba(255,255,255,.025);transition:.2s}
+    .channel-link:hover{border-color:rgba(192,242,87,.48);color:var(--lime);transform:translateY(-1px)}
+    .arrow{font-size:15px;line-height:1}
+    .hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:34px;align-items:center;padding:68px 0 52px;min-height:468px;overflow:hidden}
+    .hero-copy{position:relative;z-index:2}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font-size:10px;letter-spacing:.16em;font-weight:850;text-transform:uppercase}
+    .eyebrow .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+    h1{margin:17px 0 14px;font-size:clamp(48px,7vw,82px);line-height:.96;letter-spacing:-.075em;font-weight:950}
+    h1 span{color:var(--lime)}
+    .hero-copy>p{max-width:540px;color:#afbbb0;font-size:16px;line-height:1.7;margin:0}
+    .hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border-radius:12px;font-size:13px;font-weight:800;transition:.2s;border:1px solid transparent}
+    .btn-primary{background:var(--lime);color:#0a1509;box-shadow:0 8px 28px rgba(192,242,87,.15)}
+    .btn-primary:hover{background:#d0fa79;transform:translateY(-2px)}
+    .btn-quiet{border-color:var(--line);background:rgba(255,255,255,.035);color:var(--text)}
+    .btn-quiet:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+    .hero-meta{display:flex;align-items:center;gap:9px;margin-top:22px;color:var(--muted);font-size:11px;font-weight:650}
+    .live-dot{width:7px;height:7px;background:#75df89;border-radius:50%;box-shadow:0 0 0 4px rgba(117,223,137,.11)}
+    .hero-visual{position:relative;min-height:320px;display:grid;place-items:center;isolation:isolate}
+    .hero-visual:before{content:"";position:absolute;inset:8% 0 5% 4%;border-radius:34px;background:linear-gradient(145deg,rgba(39,77,46,.45),rgba(11,22,15,.5));border:1px solid rgba(226,255,223,.1);transform:rotate(2deg);box-shadow:var(--shadow)}
+    .pitch{position:absolute;inset:13% 7% 10% 13%;border:1px solid rgba(219,255,216,.26);border-radius:23px;opacity:.7;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(126,201,115,.035) 0,rgba(126,201,115,.035) 40px,transparent 40px,transparent 80px)}
+    .pitch:before{content:"";position:absolute;left:50%;top:0;height:100%;border-left:1px solid rgba(219,255,216,.25)}
+    .pitch:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;border:1px solid rgba(219,255,216,.25);border-radius:50%;transform:translate(-50%,-50%)}
+    .box-line{position:absolute;top:26%;bottom:26%;width:20%;border:1px solid rgba(219,255,216,.23)}
+    .box-left{left:0;border-left:0;border-radius:0 14px 14px 0}.box-right{right:0;border-right:0;border-radius:14px 0 0 14px}
+    .pitch-ball{position:absolute;left:58%;top:33%;font-size:31px;filter:drop-shadow(0 9px 14px rgba(0,0,0,.45));transform:rotate(-14deg)}
+    .score-poster{position:relative;z-index:2;width:min(330px,76%);padding:21px 23px 20px;border:1px solid rgba(255,255,255,.14);border-radius:19px;background:rgba(8,17,11,.93);box-shadow:0 26px 55px rgba(0,0,0,.38);transform:rotate(-3deg)}
+    .poster-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;font-weight:850;letter-spacing:.15em;color:var(--muted)}
+    .poster-tag{padding:5px 8px;border-radius:999px;background:rgba(192,242,87,.12);color:var(--lime);letter-spacing:.08em}
+    .poster-round{margin:20px 0 6px;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.16em}
+    .poster-score{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .poster-team{width:64px;color:#c6d1c8;font-size:10px;font-weight:850;letter-spacing:.08em}
+    .poster-team:last-child{text-align:right}
+    .poster-result{font-size:40px;font-weight:950;letter-spacing:-.07em;white-space:nowrap}
+    .poster-result i{color:var(--muted-2);font-style:normal;font-size:24px;margin:0 3px}
+    .poster-mvp{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:#b3c0b5}
+    .mvp-ball{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:rgba(192,242,87,.12);font-size:15px}
+    .poster-mvp b{display:block;color:var(--text);font-size:12px}
+    .floating-tag{position:absolute;z-index:3;right:0;top:18%;padding:10px 12px;border-radius:12px;background:var(--lime);color:#101a0b;font-size:10px;font-weight:900;letter-spacing:.04em;box-shadow:0 10px 24px rgba(0,0,0,.24);transform:rotate(4deg)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 70px}
+    .metric{position:relative;min-height:132px;padding:18px 19px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden}
+    .metric:after{content:"";position:absolute;right:-25px;bottom:-40px;width:90px;height:90px;border:1px solid rgba(192,242,87,.12);border-radius:50%}
+    .metric-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+    .metric strong{display:block;margin:13px 0 2px;font-size:32px;line-height:1;font-weight:900;letter-spacing:-.06em}
+    .metric p{margin:0;color:#a6b4a8;font-size:11px}
+    .metric:nth-child(2) strong,.metric:nth-child(4) strong{color:var(--lime)}
+    .notice{display:flex;gap:13px;align-items:flex-start;padding:15px 18px;margin:-37px 0 79px;border:1px solid rgba(246,199,106,.22);border-radius:15px;background:rgba(246,199,106,.055);color:#b7c0b8;font-size:12px}
+    .notice-icon{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(246,199,106,.16);color:var(--amber);font-weight:900}
+    .notice p{margin:0}.notice b{color:#f0d18e}.notice a{color:var(--lime);font-weight:750}
+    .section{padding:0 0 82px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+    .section-head .eyebrow{margin-bottom:8px}
+    h2{margin:0;font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.06em;font-weight:900}
+    .section-sub{margin:9px 0 0;color:var(--muted);font-size:12px}
+    .source-pill{display:inline-flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:10px;white-space:nowrap}
+    .source-pill a{color:var(--lime);font-weight:800}
+    .leader-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .leader-card{position:relative;min-height:116px;padding:17px 19px;border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden}
+    .leader-card:after{content:"";position:absolute;right:-19px;top:-22px;width:95px;height:95px;border-radius:50%;background:radial-gradient(circle,rgba(192,242,87,.11),transparent 68%)}
+    .leader-type{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:850}
+    .leader-card strong{display:block;margin-top:8px;font-size:27px;line-height:1;letter-spacing:-.06em}
+    .leader-card p{position:relative;z-index:1;margin:7px 0 0;color:#b3c0b5;font-size:12px;font-weight:700}
+    .leader-card .leader-number{color:var(--lime);font-size:30px;font-weight:950}
+    .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 12px}
+    .sort-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .sort-tab,.filter-tab{padding:8px 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-size:11px;font-weight:750;cursor:pointer;transition:.18s}
+    .sort-tab:hover,.filter-tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+    .sort-tab.active,.filter-tab.active{border-color:rgba(192,242,87,.28);background:rgba(192,242,87,.1);color:var(--lime)}
+    .searchbox{display:flex;align-items:center;gap:9px;min-width:215px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--muted)}
+    .searchbox span{font-size:16px}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:12px}.searchbox input::placeholder{color:var(--muted-2)}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:17px;background:rgba(10,19,13,.8)}
+    table{width:100%;border-collapse:collapse;min-width:840px}
+    th{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted-2);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;white-space:nowrap}
+    td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.055);color:#d8e1d9;font-size:12px;white-space:nowrap}
+    tbody tr.player-row:hover{background:rgba(255,255,255,.025)}
+    tbody tr:last-child td{border-bottom:0}
+    .player-name{display:flex;align-items:center;gap:10px;font-weight:800}
+    .rank{display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:rgba(255,255,255,.055);color:var(--muted);font-size:10px;font-weight:850}
+    .player-name .keeper{margin-left:3px;color:var(--blue);font-size:10px;font-weight:700}
+    .num{font-variant-numeric:tabular-nums;font-weight:800}
+    .num.emph{color:var(--lime)}
+    .muted-cell{color:var(--muted-2)}
+    .expand-btn{width:26px;height:26px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-weight:800}
+    .expand-btn:hover{color:var(--lime);border-color:rgba(192,242,87,.35)}
+    .player-detail td{background:rgba(192,242,87,.035);padding:10px 14px;color:var(--muted);font-size:11px;white-space:normal}
+    .detail-chips{display:flex;gap:7px;flex-wrap:wrap}.detail-chip{padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:#bfcbc1;background:rgba(255,255,255,.02)}
+    .table-note{margin:11px 0 0;color:var(--muted-2);font-size:10px;line-height:1.7}
+    .mvp-ribbon{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:17px 0 0;border-radius:14px;border:1px solid rgba(192,242,87,.14);background:rgba(192,242,87,.045);color:#b2bfb4;font-size:11px}
+    .mvp-ribbon b{color:var(--lime)}
+    .section-matches{padding-top:4px}
+    .filter-line{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 18px}
+    .matches-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .match-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;transition:border-color .2s,transform .2s}
+    .match-card:hover{border-color:rgba(192,242,87,.25);transform:translateY(-2px)}
+    .match-card.latest{border-color:rgba(192,242,87,.34);box-shadow:0 0 0 1px rgba(192,242,87,.04),0 18px 46px rgba(0,0,0,.16)}
+    .match-main{padding:16px 17px 13px}
+    .match-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .round-label{display:flex;align-items:center;gap:8px;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .round-label .round-no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(192,242,87,.12);letter-spacing:0}
+    .match-date{color:var(--muted);font-size:10px;font-weight:650}
+    .scoreline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+    .team-label{min-width:0;font-size:13px;font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .team-label.right{text-align:right}
+    .team-label .color-dot{display:inline-block;vertical-align:1px;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--blue)}
+    .team-label.right .color-dot{margin-right:0;margin-left:7px;background:var(--red)}
+    .score{font-size:28px;line-height:1;font-weight:950;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .score span{color:var(--muted-2);font-size:18px;margin:0 4px}
+    .match-status{display:flex;align-items:center;gap:6px;margin-top:13px;color:var(--muted);font-size:10px}
+    .match-status .pill{padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.055);color:#c1ccc2;font-weight:700}
+    .match-status .pill.lime{background:rgba(192,242,87,.12);color:var(--lime)}
+    .award-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 17px 15px}
+    .award{padding:9px 10px;border:1px solid rgba(255,255,255,.055);border-radius:11px;background:rgba(3,10,6,.25);min-width:0}
+    .award small{display:block;margin-bottom:3px;color:var(--muted-2);font-size:8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .award span{display:block;color:#d8e1d9;font-size:10px;font-weight:720;line-height:1.4;overflow-wrap:anywhere}
+    .match-details{border-top:1px solid rgba(255,255,255,.07);padding:0 17px}
+    .match-details summary{list-style:none;padding:11px 0;color:var(--muted);font-size:10px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+    .match-details summary::-webkit-details-marker{display:none}
+    .match-details summary:after{content:"＋";color:var(--lime);font-size:15px}
+    .match-details[open] summary:after{content:"−"}
+    .player-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;padding:0 0 13px}
+    .player-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.045);font-size:10px}
+    .player-line span{color:#bcc8be}.player-line b{color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .match-note{margin:0 0 12px;color:var(--muted);font-size:10px;line-height:1.6}
+    .match-source{display:flex;justify-content:flex-end;padding:0 0 13px}
+    .match-source a{font-size:10px;font-weight:800;color:var(--lime)}
+    .empty-state{grid-column:1/-1;padding:32px;border:1px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:13px}
+    .mvp-section{display:grid;grid-template-columns:.75fr 1.25fr;gap:16px;margin:24px 0 0}
+    .mvp-card,.record-card{border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:17px 19px}
+    .card-kicker{color:var(--muted-2);font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:850}
+    .mvp-card h3,.record-card h3{margin:6px 0 12px;font-size:18px;letter-spacing:-.04em}
+    .mvp-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px 12px}
+    .mvp-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:11px}
+    .mvp-row span{color:#c7d2c9}.mvp-row b{color:var(--lime)}
+    .record-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+    .history-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:14px;margin-bottom:14px}
+    .legacy-card{position:relative;min-height:260px;padding:22px;border:1px solid rgba(117,183,255,.19);border-radius:19px;overflow:hidden;background:radial-gradient(380px 220px at 100% 0%,rgba(117,183,255,.12),transparent 67%),linear-gradient(145deg,rgba(22,45,57,.55),rgba(10,19,14,.76))}
+    .legacy-card .card-kicker{color:var(--blue)}
+    .legacy-card h3{max-width:400px;margin:12px 0 8px;font-size:25px;line-height:1.08;letter-spacing:-.055em}
+    .legacy-card p{margin:0;color:#9daea4;font-size:11px;line-height:1.65}
+    .legacy-score{display:flex;align-items:center;gap:12px;margin:19px 0 14px;font-weight:900;letter-spacing:.02em}
+    .legacy-score .score-old{font-size:28px;letter-spacing:-.06em;color:var(--text)}
+    .legacy-score small{color:var(--muted);font-size:10px}
+    .legacy-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+    .legacy-foot a{color:var(--lime);font-weight:800}
+    .archive-card{padding:19px;border:1px solid var(--line);border-radius:19px;background:var(--panel)}
+    .archive-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .archive-card h3{margin:4px 0 0;font-size:18px;letter-spacing:-.04em}
+    .date-badge{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.055);color:var(--muted);font-size:9px;font-weight:800;white-space:nowrap}
+    .history-table{display:grid;gap:3px}
+    .history-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 5px;border-bottom:1px solid rgba(255,255,255,.045);font-size:11px}
+    .history-row:last-child{border-bottom:0}
+    .history-row .place{color:var(--muted-2);font-size:9px;font-weight:850}
+    .history-row .name{font-weight:720;color:#cbd5cd}.history-row .goals{color:var(--lime);font-weight:900;font-variant-numeric:tabular-nums}
+    .archive-source{display:flex;justify-content:flex-end;margin-top:12px;font-size:10px;font-weight:800;color:var(--lime)}
+    .monthly-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:24px 0 13px}
+    .monthly-head h3{margin:0;font-size:19px;letter-spacing:-.04em}
+    .monthly-head p{margin:0;color:var(--muted);font-size:10px;text-align:right}
+    .month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .month-card{padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}
+    .month-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;font-size:11px;font-weight:850}
+    .month-title a{color:var(--muted-2);font-size:9px;font-weight:750}
+    .month-leader{display:grid;grid-template-columns:18px 1fr auto;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.04);font-size:10px}
+    .month-leader .place{color:var(--muted-2)}.month-leader .who{color:#bcc8bf}.month-leader .g{color:#d8e79e;font-weight:850}
+    .method{display:grid;grid-template-columns:.65fr 1.35fr;gap:23px;padding:22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(130deg,rgba(192,242,87,.055),rgba(255,255,255,.015));margin-bottom:76px}
+    .method h3{margin:2px 0 0;font-size:19px;letter-spacing:-.045em}.method .card-kicker{color:var(--lime)}
+    .method ul{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin:0;padding:0;list-style:none}
+    .method li{position:relative;padding-left:15px;color:#acb9ae;font-size:10px;line-height:1.6}
+    .method li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--lime)}
+    .footer{border-top:1px solid var(--line);padding:19px 0 28px;color:var(--muted-2);font-size:10px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .footer b{color:#bfcbbf}.footer a{color:var(--lime);font-weight:750}
+    @media(max-width:900px){.navlinks{gap:14px}.hero{grid-template-columns:1fr .8fr;gap:16px}.metrics{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr}.mvp-section{grid-template-columns:1fr}}
+    @media(max-width:680px){.wrap{width:min(100% - 28px,1220px)}.topbar-inner{height:62px}.navlinks{display:none}.brand{font-size:15px}.channel-link{padding:8px 10px;font-size:10px}.hero{grid-template-columns:1fr;padding:43px 0 34px;min-height:auto}.hero-copy>p{font-size:14px}.hero-visual{min-height:260px;margin-top:4px}.hero-visual:before{inset:6% 4% 4%}.pitch{inset:12% 7% 8% 9%}.score-poster{width:min(310px,73%)}.floating-tag{right:4%;top:9%}.metrics{gap:8px;padding-bottom:60px}.metric{min-height:116px;padding:15px}.metric strong{font-size:28px}.metric p{font-size:10px}.notice{margin-top:-28px;margin-bottom:65px}.section{padding-bottom:66px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.source-pill{align-self:flex-start}.leader-cards{grid-template-columns:1fr;gap:8px}.leader-card{min-height:92px}.leader-card strong{font-size:23px}.table-toolbar{align-items:stretch;flex-direction:column}.searchbox{min-width:0}.matches-grid{grid-template-columns:1fr}.match-main{padding:14px}.award-grid{padding-inline:14px}.match-details{padding-inline:14px}.history-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}.method{padding:17px;gap:13px}.method ul{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-head p{text-align:left}}
+    @media(max-width:390px){.month-grid{grid-template-columns:1fr}.score{font-size:24px}.team-label{font-size:11px}.poster-result{font-size:34px}.sort-tab{padding:7px 9px;font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="ЖДФ — на главную"><span class="brand-mark">ЖДФ</span><span>ДВОРОВЫЙ ФУТБОЛ<small>АРХИВ · СТАТИСТИКА · РЕЗУЛЬТАТЫ</small></span></a>
+      <nav class="navlinks" aria-label="Основная навигация"><a href="#players">Игроки</a><a href="#matches">Матчи</a><a href="#history">История</a><a href="#sources">Источники</a></nav>
+      <a class="channel-link" href="https://t.me/kingmanavto" target="_blank" rel="noopener">Канал Telegram <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Жизнь дворового футбола · табло</div>
+        <h1 id="main-title">ЖДФ2<br><span>в цифрах.</span></h1>
+        <p>Результаты, бомбардиры, ассисты и футбольная история — в одном месте, без прокрутки сотен постов.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#matches">Смотреть матчи <span class="arrow">↓</span></a><a class="btn btn-quiet" href="#players">Таблица игроков <span class="arrow">↘</span></a></div>
+        <div class="hero-meta"><span class="live-dot"></span><span>Последний опубликованный протокол — 10-й тур</span><span>·</span><span>20.12.2026</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Счёт последнего матча">
+        <div class="pitch"><div class="box-line box-left"></div><div class="box-line box-right"></div><span class="pitch-ball">⚽</span></div>
+        <div class="floating-tag">ПОСЛЕДНИЙ РЕЗУЛЬТАТ</div>
+        <div class="score-poster">
+          <div class="poster-top"><span>ЖДФ2 · ПРОТОКОЛ</span><span class="poster-tag">СЫГРАН</span></div>
+          <div class="poster-round">10 ТУР · 20 ДЕКАБРЯ</div>
+          <div class="poster-score"><span class="poster-team">МАКС</span><strong class="poster-result">8<i>:</i>14</strong><span class="poster-team">ЯРИК</span></div>
+          <div class="poster-mvp"><span class="mvp-ball">★</span><span>Игрок матча<b>Тимур Испанец · 7 голов</b></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Сводка сезона">
+      <article class="metric"><div class="metric-label">◷ опубликовано</div><strong id="kpi-matches">9</strong><p>протоколов · туры 2–10</p></article>
+      <article class="metric"><div class="metric-label">⚽ в сумме</div><strong id="kpi-goals">194</strong><p>голов по опубликованным счетам</p></article>
+      <article class="metric"><div class="metric-label">↗ средний темп</div><strong id="kpi-average">21,6</strong><p>гола за матч в протоколах</p></article>
+      <article class="metric"><div class="metric-label">✦ максимум</div><strong id="kpi-record">14:17</strong><p>6-й тур · 31 гол</p></article>
+    </section>
+
+    <aside class="notice"><span class="notice-icon">i</span><p><b>Пробел в открытой ленте:</b> отдельный полный протокол 1-го тура найти не удалось. Поэтому результаты и сумма голов здесь относятся только к опубликованным турам 2–10. <a href="https://t.me/kingmanavto" target="_blank" rel="noopener">Открыть канал ↗</a></p></aside>
+
+    <section class="section" id="players">
+      <div class="section-head">
+        <div><div class="eyebrow">Кто забивает и отдаёт</div><h2>Игроки ЖДФ2</h2><p class="section-sub">Сводка статистики игроков из поста канала №1060.</p></div>
+        <div class="source-pill">Сводка канала <a href="https://t.me/kingmanavto/1060" target="_blank" rel="noopener">пост #1060 ↗</a></div>
+      </div>
+      <div class="leader-cards" id="leader-cards"></div>
+      <div class="table-toolbar">
+        <div class="sort-tabs" role="group" aria-label="Сортировка игроков">
+          <button class="sort-tab active" data-sort="goals">Голы</button><button class="sort-tab" data-sort="assists">Ассисты</button><button class="sort-tab" data-sort="contributions">Гол + пас</button><button class="sort-tab" data-sort="wins">Победы</button><button class="sort-tab" data-sort="hatTricks">Хет-трики</button>
+        </div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="player-search" type="search" placeholder="Найти игрока…" autocomplete="off"></label>
+      </div>
+      <div class="table-wrap"><table aria-label="Статистика игроков ЖДФ2"><thead><tr><th>Игрок</th><th>Голы</th><th>Ассисты</th><th>Гол + пас</th><th>Победы / поражения</th><th>Хет-трики</th><th>Покеры / пента-трики</th><th></th></tr></thead><tbody id="players-body"></tbody></table></div>
+      <p class="table-note">«—» означает, что поле оставлено пустым в исходном посте, а не подтверждённый ноль. Числа перенесены из сводки канала без пересчёта; подробности и рекорды игрока — по кнопке «+».</p>
+      <div class="mvp-section"><article class="mvp-card"><div class="card-kicker">Награды в протоколах 2–10</div><h3>Игроки матча</h3><div class="mvp-list" id="mvp-list"></div></article><article class="record-card"><div class="card-kicker">Рекорд отдельного матча</div><h3>9 голов за игру</h3><p>Тимур Чумаков оформил девять голов в 6-м туре. Самый результативный протокол — 14:17, всего 31 гол. Это рекорды по доступным постам, не отдельная официальная турнирная таблица.</p></article></div>
+    </section>
+
+    <section class="section section-matches" id="matches">
+      <div class="section-head"><div><div class="eyebrow">Счёт и протоколы</div><h2>Матчи</h2><p class="section-sub">Открывай карточку — внутри составы, индивидуальные показатели и награды из поста.</p></div><div class="source-pill">9 найденных протоколов <span>·</span> 2–10 туры</div></div>
+      <div class="filter-line" id="match-filters" role="group" aria-label="Фильтр матчей"><button class="filter-tab active" data-filter="all">Все матчи</button><button class="filter-tab" data-filter="2026-10">Октябрь</button><button class="filter-tab" data-filter="2026-11">Ноябрь</button><button class="filter-tab" data-filter="2026-12">Декабрь</button></div>
+      <div class="matches-grid" id="matches-grid"></div>
+      <div class="mvp-ribbon"><span>✦</span><span>Победителей MVP в 9 найденных протоколах: <b id="mvp-summary">—</b></span></div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="section-head"><div><div class="eyebrow">До ЖДФ2</div><h2>Архив и рекорды</h2><p class="section-sub">Старый формат отделён от нового: в канале отдельно объявляли обнуление статистики.</p></div></div>
+      <div class="history-grid">
+        <article class="legacy-card"><div class="card-kicker">Последний матч старой ЖДФ</div><h3>Старая глава — отдельная история</h3><p>Канал отмечает период матчей старого формата: 01.09.2024 — 17.09.2026. Последний опубликованный матч был сыгран 12 сентября 2026 года.</p><div class="legacy-score"><span>АРГЕНТИНА</span><span class="score-old">7 <small>:</small> 3</span><span>ИСПАНИЯ</span></div><p>Влад Митюков — 3 гола + ассист; Ярик Гербутов — лучший вратарь матча.</p><div class="legacy-foot"><span>Финальный протокол · пост #1038</span><a href="https://t.me/kingmanavto/1038" target="_blank" rel="noopener">Открыть ↗</a></div></article>
+        <article class="archive-card"><div class="archive-card-head"><div><div class="card-kicker">Старая ЖДФ · голы за карьеру</div><h3>Рекордсмены по голам</h3></div><span class="date-badge">срез 01.06.2025</span></div><div class="history-table" id="all-time-list"></div><a class="archive-source" href="https://t.me/kingmanavto/743" target="_blank" rel="noopener">Исходный пост #743 ↗</a></article>
+      </div>
+      <div class="monthly-head"><h3>Бомбардиры по месяцам</h3><p>Сводки, которые нашлись в открытых постах. Это архивные срезы старого формата.</p></div>
+      <div class="month-grid" id="month-grid"></div>
+    </section>
+
+    <section class="method" id="sources"><div><div class="card-kicker">Как собрана страница</div><h3>Цифры — с привязкой к постам</h3></div><ul id="method-list"></ul></section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span><b>ЖДФ · дворовый футбол</b> — неофициальная статистическая витрина по открытым публикациям.</span><span>Канал: <a href="https://t.me/kingmanavto" target="_blank" rel="noopener">@kingmanavto ↗</a></span></div></footer>
+
+  <script type="application/json" id="site-data">{"channel":"https://t.me/kingmanavto","generatedAt":"2026-12-20","publicPostsSeen":890,"postIdRange":[1,1076],"statsSource":1060,"statsSourceDate":"2026-10-03","statsPostEdited":true,"players":[{"name":"Влад Митюков","role":"player","goals":40,"assists":23,"penalties":1,"freeKicks":null,"hatTricks":2,"pokers":1,"pentaTricks":4,"sixGoalGames":1,"sevenGoalGames":null,"eightGoalGames":null,"wins":7,"losses":3},{"name":"Илья Бургер","role":"player","goals":8,"assists":5,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":5,"losses":3},{"name":"Жека Бойчук","role":"player","goals":32,"assists":18,"penalties":null,"freeKicks":2,"hatTricks":1,"pokers":2,"pentaTricks":1,"sixGoalGames":1,"sevenGoalGames":1,"eightGoalGames":null,"wins":6,"losses":2},{"name":"Коляся","role":"player","goals":16,"assists":8,"penalties":null,"freeKicks":null,"hatTricks":2,"pokers":null,"pentaTricks":null,"sixGoalGames":1,"sevenGoalGames":null,"eightGoalGames":null,"wins":3,"losses":3},{"name":"Богдан","role":"player","goals":1,"assists":1,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":null},{"name":"Артём Шило","role":"player","goals":1,"assists":1,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":4,"losses":1},{"name":"Макс Желнин","role":"player","goals":9,"assists":7,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":1,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":2,"losses":3},{"name":"Тимур Испанец","role":"player","goals":30,"assists":22,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":2,"pentaTricks":1,"sixGoalGames":null,"sevenGoalGames":1,"eightGoalGames":null,"wins":5,"losses":4},{"name":"Рома","role":"player","goals":5,"assists":2,"penalties":null,"freeKicks":1,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":1},{"name":"Мбаппе","role":"player","goals":12,"assists":17,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":2,"losses":2},{"name":"Илья Соловьев","role":"player","goals":1,"assists":null,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":null},{"name":"Саша Немец","role":"player","goals":null,"assists":null,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":null},{"name":"Саня Клипа","role":"player","goals":null,"assists":1,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":1},{"name":"Матвей Урожай","role":"player","goals":1,"assists":4,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":null,"losses":2},{"name":"Егор","role":"player","goals":2,"assists":1,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":null},{"name":"Тимур Чумаков","role":"player","goals":9,"assists":3,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"nineGoalGames":1,"wins":null,"losses":1},{"name":"Ринат","role":"player","goals":5,"assists":8,"penalties":null,"freeKicks":null,"hatTricks":1,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":1,"losses":6},{"name":"Ярик Лапа","role":"player","goals":2,"assists":2,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":null,"losses":1},{"name":"Ярик","role":"goalkeeper","goals":6,"assists":14,"penaltiesSaved":2,"penalties":null,"freeKicks":null,"hatTricks":null,"pokers":null,"pentaTricks":null,"sixGoalGames":null,"sevenGoalGames":null,"eightGoalGames":null,"wins":4,"losses":4}],"matches":[{"round":2,"date":"2026-10-02","dateLabel":"2 октября 2026","teamA":"Влад","colorA":"blue","scoreA":14,"teamB":"Тимур","colorB":"red","scoreB":14,"shootout":"Серия пенальти: 2:1 в пользу команды Влада","source":1054,"players":[{"name":"Жека","goals":7,"assists":3},{"name":"Тимур","goals":4,"assists":5},{"name":"Влад","goals":5,"assists":4},{"name":"Богдан","goals":5,"assists":4},{"name":"Ринат","goals":3,"assists":3},{"name":"Ярик","goals":2,"assists":2},{"name":"Бургер","goals":2,"assists":2},{"name":"Артём","goals":0,"assists":1}],"awards":{"mvp":"Жека","scorer":"Жека — 7","assists":"Тимур — 5","keeper":"Ярик"},"note":"Игровой счёт отдельно от серии пенальти. В посте указано, что голы в серии добавлены в индивидуальную статистику."},{"round":3,"date":"2026-10-03","dateLabel":"3 октября 2026","teamA":"Коля","colorA":"blue","scoreA":12,"teamB":"Влад","colorB":"red","scoreB":9,"source":1061,"players":[],"awards":{"mvp":"Коля — 6+1","scorer":"Коля — 6","assists":"Тимур — 4","keeper":"Ярик"},"note":"В открытом протоколе есть ход матча и итоговые награды, но нет полной сводной строки по каждому игроку."},{"round":4,"date":"2026-10-07","dateLabel":"7 октября 2026","teamA":"Влад","colorA":"blue","scoreA":14,"teamB":"Коля","colorB":"red","scoreB":2,"source":1065,"players":[],"awards":{"mvp":"Влад — 6+3","scorer":"Влад — 6","assists":"Ярик, Жека и Влад — по 3 (как указано в посте)","keeper":"Ринат/Тимур — 11 сейвов"},"note":"В посте также есть подробная лента голов; индивидуальные цифры в карточке не пересчитывались."},{"round":5,"date":"2026-11-29","dateLabel":"29 ноября 2026","teamA":"Влад","colorA":"blue","scoreA":4,"teamB":"Тимур Испанец","colorB":"red","scoreB":10,"source":1069,"players":[{"name":"Влад","goals":2,"assists":0},{"name":"Ринат","goals":1,"assists":0},{"name":"Кент жёлтого","goals":1,"assists":0},{"name":"Коля","goals":3,"assists":2},{"name":"Тимур Испанец","goals":2,"assists":1},{"name":"Килька 2","goals":1,"assists":2},{"name":"Мужик","goals":2,"assists":2},{"name":"Мбаппе","goals":2,"assists":2}],"awards":{"mvp":"Коля — 3+2","scorer":"Коля — 3","assists":"Коля, Тимур, Килька 2, Мужик и Мбаппе — по 2","keeper":"Ярик"},"note":""},{"round":6,"date":"2026-11-29","dateLabel":"29 ноября 2026","teamA":"Тимур Чумаков","colorA":"blue","scoreA":14,"teamB":"Тимур Испанец","colorB":"red","scoreB":17,"source":1070,"players":[{"name":"Влад","goals":5,"assists":2},{"name":"Тимур Испанец","goals":5,"assists":3},{"name":"Мбаппе","goals":3,"assists":5},{"name":"Даня Фиолетовый","goals":3,"assists":4},{"name":"Саша","goals":0,"assists":1},{"name":"Тимур Чумаков","goals":9,"assists":3},{"name":"Макс","goals":4,"assists":3},{"name":"Ярик","goals":0,"assists":3}],"awards":{"mvp":"Тимур Чумаков — 9+3","scorer":"Тимур Чумаков — 9","assists":"Мбаппе — 5","keeper":"Ярик"},"note":"В протоколе также отмечены автоголы Тимура Чумакова и Дани Фиолетового."},{"round":7,"date":"2026-12-19","dateLabel":"19 декабря 2026","teamA":"Жека","colorA":"blue","scoreA":11,"teamB":"Матвей","colorB":"red","scoreB":5,"source":1072,"players":[{"name":"Жека","line":"6 + 2 ГП"},{"name":"Влад","line":"5 + 4 ГП"},{"name":"Ярик","line":"0 + 3 ГП"},{"name":"Коляся","line":"3 + 1 ГП"},{"name":"Бургер","line":"1 ГП"},{"name":"Ринат","line":"1 ГП"},{"name":"Матвей","line":"0 + 1 ГП"}],"awards":{"mvp":"Жека — 6+2","scorer":"Жека — 6","assists":"Влад — 4","keeper":"Ярик"},"note":"Для Бургера и Рината пост даёт только «1 ГП», без раздельного числа голов и ассистов."},{"round":8,"date":"2026-12-19","dateLabel":"19 декабря 2026","teamA":"Тимур Испанец","colorA":"red","scoreA":13,"teamB":"Суарез","colorB":"blue","scoreB":9,"source":1073,"players":[{"name":"Тимур Испанец","goals":4,"assists":3},{"name":"Влад","goals":4,"assists":3},{"name":"Мбаппе","goals":2,"assists":5},{"name":"Жека","goals":2,"assists":2},{"name":"Макс","goals":1,"assists":0},{"name":"Суарез","goals":4,"assists":3},{"name":"Женя","goals":3,"assists":2},{"name":"Бургер","goals":1,"assists":2},{"name":"Артём","goals":1,"assists":1}],"awards":{"mvp":"Тимур Испанец — 4+3","scorer":"Тимур Испанец, Влад и Суарез — по 4","assists":"Мбаппе — 5","keeper":"Макс"},"note":""},{"round":9,"date":"2026-12-20","dateLabel":"20 декабря 2026","teamA":"Коля","colorA":"red","scoreA":14,"teamB":"Тимур Испанец","colorB":"blue","scoreB":10,"source":1075,"players":[{"name":"Коля","goals":2,"assists":4},{"name":"Влад","goals":5,"assists":3},{"name":"Жека","goals":5,"assists":3},{"name":"Макс","goals":2,"assists":2},{"name":"Тимур Испанец","goals":7,"assists":2},{"name":"Мбаппе","goals":2,"assists":2},{"name":"Ринат","goals":0,"assists":2},{"name":"Матвей Урожай","goals":1,"assists":3}],"awards":{"mvp":"Влад","scorer":"Тимур Испанец — 7","assists":"Коля — 4","keeper":"Макс"},"note":""},{"round":10,"date":"2026-12-20","dateLabel":"20 декабря 2026","teamA":"Макс","colorA":"red","scoreA":8,"teamB":"Ярик","colorB":"blue","scoreB":14,"source":1076,"players":[{"name":"Макс","goals":3,"assists":2},{"name":"Мбаппе","goals":3,"assists":3},{"name":"Влад","goals":2,"assists":2},{"name":"Ринат","goals":0,"assists":2},{"name":"Жека","goals":3,"assists":2},{"name":"Ярик","goals":2,"assists":3},{"name":"Тимур Испанец","goals":7,"assists":3},{"name":"Бургер","goals":2,"assists":0}],"awards":{"mvp":"Тимур Испанец","scorer":"Тимур Испанец — 7","assists":"Мбаппе, Ярик и Тимур — по 3","keeper":"Ярик"},"note":""}],"allTimeSnapshot":{"date":"2025-06-01","source":743,"players":[{"name":"Влад","goals":2788},{"name":"Егор","goals":1971},{"name":"Матвей Самвей","goals":1877},{"name":"Жека","goals":1769},{"name":"Тимур Испанец","goals":991},{"name":"Ярик","goals":963},{"name":"Тимур","goals":894},{"name":"Некит","goals":773},{"name":"Макс Ж.","goals":692},{"name":"Илья","goals":511}]},"monthlyLeaderboards":[{"month":"Июль 2025","source":906,"leaders":[{"name":"Влад","goals":220},{"name":"Егор","goals":211},{"name":"Жека","goals":182}]},{"month":"Август 2025","source":927,"leaders":[{"name":"Егор","goals":479},{"name":"Влад","goals":306},{"name":"Матвей Самвей","goals":203}]},{"month":"Сентябрь 2025","source":931,"leaders":[{"name":"Матвей Самвей","goals":130},{"name":"Влад","goals":122},{"name":"Егор","goals":110}]},{"month":"Октябрь 2025","source":984,"leaders":[{"name":"Влад","goals":127},{"name":"Егор","goals":102},{"name":"Жека","goals":72}]},{"month":"Ноябрь 2025","source":1001,"leaders":[{"name":"Егор","goals":55},{"name":"Влад","goals":45},{"name":"Матвей Самвей","goals":25}]},{"month":"Март 2026","source":1019,"leaders":[{"name":"Ваня Сержант","goals":24},{"name":"Влад","goals":20},{"name":"Жека","goals":17}]}],"oldEraFinal":{"dateLabel":"12 сентября 2026","teamA":"Аргентина","scoreA":7,"teamB":"Испания","scoreB":3,"source":1038,"highlights":["Влад Митюков — хет-трик и ассист (3+1)","Ярик Гербутов — лучший вратарь матча"],"period":"01.09.2024 — 17.09.2026","periodSource":1039},"earlyJdf2Snapshot":{"source":1063,"date":"2026-10-03","sourceUrl":"https://t.me/kingmanavto/1063","note":"Отдельный промежуточный пост после первых 3 игр; в сводной таблице #1060 цифры обновлялись отдельно."},"notes":["Статистика игроков перенесена из сводного поста #1060 без пересчёта. Telegram помечает этот пост как изменённый, но дата последней правки не отображается.","Пустые поля в сводном посте отображаются как «—»: это не подтверждённый ноль.","В публичной ленте доступны протоколы ЖДФ2 за туры 2–10; отдельный полный протокол 1-го тура не найден.","Старые карьерные показатели и месячные таблицы приведены только как архивные срезы и не смешиваются с ЖДФ2."]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById('site-data').textContent);
+    const fmt = n => n === null || n === undefined || n === '' ? '—' : String(n);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const linkFor = id => `https://t.me/kingmanavto/${Number(id)}`;
+    const players = DATA.players;
+    const matches = DATA.matches;
+    const goalTotal = matches.reduce((s,m)=>s+m.scoreA+m.scoreB,0);
+    const recordMatch = matches.reduce((best,m)=>(m.scoreA+m.scoreB > best.scoreA+best.scoreB ? m : best),matches[0]);
+    const latestMatch = [...matches].sort((a,b)=>b.round-a.round)[0];
+    document.getElementById('kpi-matches').textContent = matches.length;
+    document.getElementById('kpi-goals').textContent = goalTotal;
+    document.getElementById('kpi-average').textContent = (goalTotal/matches.length).toFixed(1).replace('.',',');
+    document.getElementById('kpi-record').textContent = `${recordMatch.scoreA}:${recordMatch.scoreB}`;
+
+    function metric(p,key){
+      if(key==='contributions') return (p.goals===null||p.assists===null) ? null : p.goals+p.assists;
+      return p[key] ?? null;
+    }
+    function leaders(){
+      const pick=(key)=>players.filter(p=>metric(p,key)!==null).sort((a,b)=>metric(b,key)-metric(a,key))[0];
+      const g=pick('goals'), a=pick('assists'), c=pick('contributions');
+      const cards=[
+        {label:'Больше всего голов',name:g?.name,value:g?.goals,unit:'голов'},
+        {label:'Лучший ассистент',name:a?.name,value:a?.assists,unit:'ассистов'},
+        {label:'Гол + пас',name:c?.name,value:metric(c,'contributions'),unit:'результативных действий'}
+      ];
+      document.getElementById('leader-cards').innerHTML=cards.map(x=>`<article class="leader-card"><div class="leader-type">${esc(x.label)}</div><strong><span class="leader-number">${fmt(x.value)}</span></strong><p>${esc(x.name)} <span style="color:var(--muted);font-weight:550">· ${esc(x.unit)}</span></p></article>`).join('');
+    }
+    let sortKey='goals';
+    function renderPlayers(){
+      const q=document.getElementById('player-search').value.trim().toLocaleLowerCase('ru');
+      const list=players.filter(p=>p.name.toLocaleLowerCase('ru').includes(q)).sort((a,b)=>{
+        const av=metric(a,sortKey), bv=metric(b,sortKey);
+        if(av===null&&bv===null) return a.name.localeCompare(b.name,'ru');
+        if(av===null) return 1; if(bv===null) return -1;
+        return bv-av || a.name.localeCompare(b.name,'ru');
+      });
+      const tbody=document.getElementById('players-body');
+      if(!list.length){tbody.innerHTML='<tr><td colspan="8" class="muted-cell">Игрок не найден.</td></tr>';return;}
+      tbody.innerHTML=list.map((p,i)=>{
+        const ix=players.indexOf(p), gp=metric(p,'contributions');
+        const winLoss=(p.wins===null&&p.losses===null)?'—':`${fmt(p.wins)} / ${fmt(p.losses)}`;
+        const extra=[
+          `Пенальти: ${fmt(p.penalties)}`,`Штрафные: ${fmt(p.freeKicks)}`,
+          `Отражённые пенальти: ${fmt(p.penaltiesSaved)}`,`Хет-трики: ${fmt(p.hatTricks)}`,`Покеры: ${fmt(p.pokers)}`,`Пента-трики: ${fmt(p.pentaTricks)}`,
+          `Матчи с 6 голами: ${fmt(p.sixGoalGames)}`,`с 7: ${fmt(p.sevenGoalGames)}`,`с 8: ${fmt(p.eightGoalGames)}`,`с 9: ${fmt(p.nineGoalGames)}`
+        ];
+        return `<tr class="player-row"><td><div class="player-name"><span class="rank">${i+1}</span><span>${esc(p.name)}${p.role==='goalkeeper'?'<span class="keeper"> · ВРТ</span>':''}</span></div></td><td class="num emph">${fmt(p.goals)}</td><td class="num">${fmt(p.assists)}</td><td class="num">${fmt(gp)}</td><td class="num">${winLoss}</td><td class="num">${fmt(p.hatTricks)}</td><td class="num">${fmt(p.pokers)} / ${fmt(p.pentaTricks)}</td><td><button class="expand-btn" data-expand="${ix}" aria-label="Подробная статистика ${esc(p.name)}">+</button></td></tr><tr class="player-detail" id="player-detail-${ix}" hidden><td colspan="8"><div class="detail-chips">${extra.map(v=>`<span class="detail-chip">${esc(v)}</span>`).join('')}</div></td></tr>`;
+      }).join('');
+      tbody.querySelectorAll('[data-expand]').forEach(btn=>btn.addEventListener('click',()=>{
+        const row=document.getElementById(`player-detail-${btn.dataset.expand}`); row.hidden=!row.hidden; btn.textContent=row.hidden?'+':'−';
+      }));
+    }
+    leaders(); renderPlayers();
+    document.getElementById('player-search').addEventListener('input',renderPlayers);
+    document.querySelectorAll('.sort-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      sortKey=btn.dataset.sort; document.querySelectorAll('.sort-tab').forEach(b=>b.classList.toggle('active',b===btn)); renderPlayers();
+    }));
+
+    function awardsHtml(a){
+      const items=[['MVP',a.mvp],['Бомбардир',a.scorer],['Ассисты',a.assists],['Вратарь',a.keeper]];
+      return `<div class="award-grid">${items.map(([label,val])=>`<div class="award"><small>${esc(label)}</small><span>${esc(val||'—')}</span></div>`).join('')}</div>`;
+    }
+    function playerLinesHtml(m){
+      if(!m.players?.length) return '';
+      return `<div class="player-lines">${m.players.map(p=>{
+        const line=p.line || `${fmt(p.goals)} + ${fmt(p.assists)}`;
+        return `<div class="player-line"><span>${esc(p.name)}</span><b>${esc(line)}</b></div>`;
+      }).join('')}</div>`;
+    }
+    let activeMatchFilter='all';
+    function renderMatches(){
+      const filtered=[...matches].sort((a,b)=>b.round-a.round).filter(m=>activeMatchFilter==='all'||m.date.startsWith(activeMatchFilter));
+      const root=document.getElementById('matches-grid');
+      if(!filtered.length){root.innerHTML='<div class="empty-state">В этом месяце протоколов нет.</div>';return;}
+      root.innerHTML=filtered.map(m=>{
+        const isLatest=m.round===latestMatch.round;
+        const status=m.shootout?`<span class="pill lime">${esc(m.shootout)}</span>`:(isLatest?'<span class="pill lime">Последний результат</span>':'<span class="pill">Финальный счёт</span>');
+        const note=m.note?`<p class="match-note">${esc(m.note)}</p>`:'';
+        const lines=playerLinesHtml(m);
+        return `<article class="match-card ${isLatest?'latest':''}"><div class="match-main"><div class="match-head"><div class="round-label"><span class="round-no">${String(m.round).padStart(2,'0')}</span> тур</div><span class="match-date">${esc(m.dateLabel)}</span></div><div class="scoreline"><div class="team-label"><span class="color-dot" style="background:${m.colorA==='red'?'var(--red)':'var(--blue)'}"></span>${esc(m.teamA)}</div><div class="score">${m.scoreA}<span>:</span>${m.scoreB}</div><div class="team-label right">${esc(m.teamB)}<span class="color-dot" style="background:${m.colorB==='blue'?'var(--blue)':'var(--red)'}"></span></div></div><div class="match-status">${status}</div></div>${awardsHtml(m.awards||{})}<details class="match-details"><summary>Игроки и заметки</summary>${lines}${note}<div class="match-source"><a href="${linkFor(m.source)}" target="_blank" rel="noopener">Пост #${m.source} в Telegram ↗</a></div></details></article>`;
+      }).join('');
+    }
+    renderMatches();
+    document.querySelectorAll('.filter-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      activeMatchFilter=btn.dataset.filter; document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b===btn)); renderMatches();
+    }));
+
+    const mvpCounts={};
+    matches.forEach(m=>{if(m.awards?.mvp){const name=m.awards.mvp.split('—')[0].trim();mvpCounts[name]=(mvpCounts[name]||0)+1;}});
+    const mvpRows=Object.entries(mvpCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ru'));
+    document.getElementById('mvp-list').innerHTML=mvpRows.map(([name,count])=>`<div class="mvp-row"><span>${esc(name)}</span><b>${count} ${count===1?'MVP':'MVP'}</b></div>`).join('');
+    const topCount=mvpRows[0]?.[1]||0;
+    document.getElementById('mvp-summary').textContent=mvpRows.filter(x=>x[1]===topCount).map(x=>`${x[0]} (${x[1]})`).join(' · ');
+
+    document.getElementById('all-time-list').innerHTML=DATA.allTimeSnapshot.players.map((p,i)=>`<div class="history-row"><span class="place">${String(i+1).padStart(2,'0')}</span><span class="name">${esc(p.name)}</span><span class="goals">${p.goals.toLocaleString('ru-RU')}</span></div>`).join('');
+    document.getElementById('month-grid').innerHTML=DATA.monthlyLeaderboards.map(m=>`<article class="month-card"><div class="month-title"><span>${esc(m.month)}</span><a href="${linkFor(m.source)}" target="_blank" rel="noopener">#${m.source} ↗</a></div>${m.leaders.map((p,i)=>`<div class="month-leader"><span class="place">${i+1}</span><span class="who">${esc(p.name)}</span><span class="g">${p.goals}</span></div>`).join('')}</article>`).join('');
+    const methodItems=[...DATA.notes,
+      `Из публичного веб-превью канала обработано ${DATA.publicPostsSeen} доступных публикаций с ID ${DATA.postIdRange[0]}–${DATA.postIdRange[1]}; в истории есть пропуски.`,
+      `Сумма ${goalTotal} голов рассчитана только по ${matches.length} опубликованным счетам ЖДФ2.`
+    ];
+    document.getElementById('method-list').innerHTML=methodItems.map(n=>`<li>${esc(n)}</li>`).join('');
+  </script>
+</body>
+</html>
