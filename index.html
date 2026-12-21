@@ -213,13 +213,36 @@
     .footer{border-top:1px solid var(--line);padding:19px 0 28px;color:var(--muted-2);font-size:10px}
     .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
     .footer b{color:#bfcbbf}.footer a{color:var(--lime);font-weight:750}
-    @media(max-width:900px){.navlinks{gap:14px}.hero{grid-template-columns:1fr .8fr;gap:16px}.metrics{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:1fr 1fr}.archive-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.method{grid-template-columns:1fr}.mvp-section{grid-template-columns:1fr}}
-    @media(max-width:680px){.wrap{width:min(100% - 28px,1220px)}.topbar-inner{position:relative;height:62px;gap:8px}.brand{font-size:15px;gap:8px}.brand small{font-size:8px}.channel-link{order:2;margin-left:auto;padding:8px 9px;font-size:9px}.menu-toggle{display:grid;order:3;width:36px;height:36px}.navlinks{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;padding:8px;border:1px solid var(--line);border-radius:15px;background:rgba(12,23,16,.98);box-shadow:0 18px 45px rgba(0,0,0,.42);backdrop-filter:blur(16px)}.navlinks[data-open="true"]{display:grid;gap:3px}.navlinks a{padding:12px;border-radius:10px;font-size:13px}.back-to-top{right:14px;bottom:14px;padding:10px 12px}.back-to-top-label{display:none}.hero{grid-template-columns:1fr;padding:43px 0 34px;min-height:auto}.hero-copy>p{font-size:14px}.hero-visual{min-height:260px;margin-top:4px}.hero-visual:before{inset:6% 4% 4%}.pitch{inset:12% 7% 8% 9%}.score-poster{width:min(310px,73%)}.floating-tag{right:4%;top:9%}.metrics{gap:8px;padding-bottom:60px}.metric{min-height:116px;padding:15px}.metric strong{font-size:28px}.metric p{font-size:10px}.notice{margin-top:-28px;margin-bottom:65px}.section{padding-bottom:66px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.source-pill{align-self:flex-start}.leader-cards{grid-template-columns:1fr;gap:8px}.leader-card{min-height:92px}.leader-card strong{font-size:23px}.table-toolbar{align-items:stretch;flex-direction:column}.searchbox{min-width:0}.matches-grid{grid-template-columns:1fr}.match-main{padding:14px}.award-grid{padding-inline:14px}.match-details{padding-inline:14px}.history-grid{grid-template-columns:1fr}.archive-summary{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}.method{padding:17px;gap:13px}.method ul{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-head p{text-align:left}}
+    .skip-link{position:fixed;left:16px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--lime);color:#0a1509;font-size:12px;font-weight:850;transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0)}
+    .era-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:-6px 0 30px}
+    .era-card{display:grid;gap:7px;min-width:0;padding:16px 19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .18s,border-color .18s,background .18s}
+    .era-card:hover{transform:translateY(-2px);border-color:rgba(192,242,87,.3);background:rgba(255,255,255,.04)}
+    .era-current{border-color:rgba(192,242,87,.16)}.era-archive{border-color:rgba(117,183,255,.18)}
+    .era-card-top{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .era-indicator{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(192,242,87,.55)}
+    .era-archive .era-indicator{background:var(--blue);box-shadow:0 0 10px rgba(117,183,255,.45)}
+    .era-card strong{font-size:22px;line-height:1;letter-spacing:-.04em}.era-card-foot{display:flex;justify-content:space-between;gap:12px;color:#aab7ac;font-size:11px}
+    .list-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px;margin:-4px 0 10px;color:var(--muted);font-size:10px}
+    .clear-query{padding:4px 0;border:0;background:transparent;color:var(--lime);font-size:10px;font-weight:800;cursor:pointer}
+    .clear-query:hover{text-decoration:underline}.clear-query[hidden]{display:none}
+    .match-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+    .match-toolbar .searchbox{min-width:220px}
+    .filter-line{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(192,242,87,.22) transparent;padding-bottom:4px;margin-bottom:0}
+    .filter-tab{white-space:nowrap}
+    .player-expand{width:40px;text-align:right}
+    .player-detail[hidden]{display:none!important}
+    .empty-row td{padding:20px;text-align:center;color:var(--muted)}
+    .expand-btn{display:grid;place-items:center;margin-left:auto}
+    .player-row:hover td{background-color:rgba(255,255,255,.012)}
+    @media(max-width:900px){.navlinks{gap:4px}.navlinks a{padding:8px}.hero{grid-template-columns:1fr .8fr;gap:16px}.metrics{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:1fr 1fr}.archive-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.method{grid-template-columns:1fr}.mvp-section{grid-template-columns:1fr}.match-toolbar{align-items:stretch;flex-direction:column}.match-toolbar .searchbox{min-width:0;max-width:360px}}
+    @media(max-width:680px){.wrap{width:min(100% - 28px,1220px)}.topbar-inner{position:relative;height:62px;gap:8px}.brand{font-size:15px;gap:8px}.brand small{font-size:8px}.channel-link{order:2;margin-left:auto;padding:8px 9px;font-size:9px}.menu-toggle{display:grid;order:3;width:36px;height:36px}.navlinks{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;padding:8px;border:1px solid var(--line);border-radius:15px;background:rgba(12,23,16,.98);box-shadow:0 18px 45px rgba(0,0,0,.42);backdrop-filter:blur(16px)}.navlinks[data-open="true"]{display:grid;gap:3px}.navlinks a{padding:12px;border-radius:10px;font-size:13px}.back-to-top{right:14px;bottom:14px;padding:10px 12px}.back-to-top-label{display:none}.hero{grid-template-columns:1fr;padding:43px 0 34px;min-height:auto}.hero-copy>p{font-size:14px}.hero-visual{min-height:260px;margin-top:4px}.hero-visual:before{inset:6% 4% 4%}.pitch{inset:12% 7% 8% 9%}.score-poster{width:min(310px,73%)}.floating-tag{right:4%;top:9%}.era-switcher{gap:8px;margin-bottom:24px}.era-card{padding:13px}.era-card strong{font-size:19px}.era-card-foot{font-size:9px}.metrics{gap:8px;padding-bottom:60px}.metric{min-height:116px;padding:15px}.metric strong{font-size:28px}.metric p{font-size:10px}.notice{margin-top:-28px;margin-bottom:65px}.section{padding-bottom:66px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.source-pill{align-self:flex-start}.leader-cards{grid-template-columns:1fr;gap:8px}.leader-card{min-height:92px}.leader-card strong{font-size:23px}.table-toolbar{align-items:stretch;flex-direction:column}.sort-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}.sort-tab{white-space:nowrap}.searchbox{min-width:0}.table-wrap{overflow:visible;border:0;border-radius:0;background:transparent}table{display:block;min-width:0}thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}tbody{display:grid;gap:0}tr.empty-row{display:block;margin-bottom:10px;padding:12px;border:1px dashed var(--line);border-radius:12px}tr.empty-row td{display:block;border:0}tr.player-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}tr.player-row td{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:7px;border:1px solid rgba(255,255,255,.055);border-radius:9px;white-space:normal;font-size:11px}tr.player-row td:before{content:attr(data-label);color:var(--muted-2);font-size:8px;letter-spacing:.06em;text-transform:uppercase}tr.player-row td:first-child{grid-column:1/-1;display:block;padding:4px 44px 7px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:13px}tr.player-row td:first-child:before{content:none}tr.player-row td.player-expand{position:absolute;top:10px;right:10px;display:block;width:auto;padding:0;border:0}.player-expand:before{content:none!important}.player-expand .expand-btn{width:30px;height:30px}.player-detail{display:block;margin:-10px 0 10px;padding:0 10px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:rgba(192,242,87,.035)}.player-detail td{display:block!important;padding:10px!important;border:0!important;white-space:normal!important}.detail-chips{gap:5px}.detail-chip{font-size:9px}.matches-grid{grid-template-columns:1fr}.match-main{padding:14px}.award-grid{padding-inline:14px}.match-details{padding-inline:14px}.history-grid{grid-template-columns:1fr}.archive-summary{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}.method{padding:17px;gap:13px}.method ul{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-head p{text-align:left}}
     @media(max-width:390px){.month-grid{grid-template-columns:1fr}.score{font-size:24px}.team-label{font-size:11px}.poster-result{font-size:34px}.sort-tab{padding:7px 9px;font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Перейти к статистике</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="ЖДФ — на главную"><span class="brand-mark">ЖДФ</span><span>ДВОРОВЫЙ ФУТБОЛ<small>АРХИВ · СТАТИСТИКА · РЕЗУЛЬТАТЫ</small></span></a>
@@ -250,7 +273,12 @@
       </div>
     </section>
 
-    <section class="metrics" aria-label="Сводка сезона">
+    <nav class="era-switcher" aria-label="Выбор эры">
+      <a class="era-card era-current" href="#players"><span class="era-card-top"><span class="era-indicator"></span>Текущий сезон</span><strong>ЖДФ2</strong><span class="era-card-foot">Игроки · матчи · рекорды <span aria-hidden="true">↗</span></span></a>
+      <a class="era-card era-archive" href="#jdf1"><span class="era-card-top"><span class="era-indicator"></span>Завершённый формат</span><strong>ЖДФ1</strong><span class="era-card-foot">Карьерный срез · архив матчей <span aria-hidden="true">↗</span></span></a>
+    </nav>
+
+    <section class="metrics" aria-label="Сводка ЖДФ2">
       <article class="metric"><div class="metric-label">◷ опубликовано</div><strong id="kpi-matches">9</strong><p>протоколов · туры 2–10</p></article>
       <article class="metric"><div class="metric-label">⚽ в сумме</div><strong id="kpi-goals">194</strong><p>голов по опубликованным счетам</p></article>
       <article class="metric"><div class="metric-label">↗ средний темп</div><strong id="kpi-average">21,6</strong><p>гола за матч в протоколах</p></article>
@@ -267,10 +295,11 @@
       <div class="leader-cards" id="leader-cards"></div>
       <div class="table-toolbar">
         <div class="sort-tabs" role="group" aria-label="Сортировка игроков">
-          <button class="sort-tab active" data-sort="goals">Голы</button><button class="sort-tab" data-sort="assists">Ассисты</button><button class="sort-tab" data-sort="contributions">Гол + пас</button><button class="sort-tab" data-sort="wins">Победы</button><button class="sort-tab" data-sort="hatTricks">Хет-трики</button>
+          <button class="sort-tab active" data-sort="goals" aria-pressed="true">Голы</button><button class="sort-tab" data-sort="assists" aria-pressed="false">Ассисты</button><button class="sort-tab" data-sort="contributions" aria-pressed="false">Гол + пас</button><button class="sort-tab" data-sort="wins" aria-pressed="false">Победы</button><button class="sort-tab" data-sort="hatTricks" aria-pressed="false">Хет-трики</button>
         </div>
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="player-search" type="search" placeholder="Найти игрока…" autocomplete="off"></label>
       </div>
+      <div class="list-meta"><span id="player-count" aria-live="polite">Игроки</span><button class="clear-query" id="clear-player-search" type="button" hidden>Сбросить поиск</button></div>
       <div class="table-wrap"><table aria-label="Статистика игроков ЖДФ2"><thead><tr><th>Игрок</th><th>Голы</th><th>Ассисты</th><th>Гол + пас</th><th>Победы / поражения</th><th>Хет-трики</th><th>Покеры / пента-трики</th><th></th></tr></thead><tbody id="players-body"></tbody></table></div>
       <p class="table-note">«—» означает, что поле оставлено пустым в исходном посте, а не подтверждённый ноль. Числа перенесены из сводки канала без пересчёта; подробности и рекорды игрока — по кнопке «+».</p>
       <div class="mvp-section"><article class="mvp-card"><div class="card-kicker">Награды в протоколах 2–10</div><h3>Игроки матча</h3><div class="mvp-list" id="mvp-list"></div></article><article class="record-card"><div class="card-kicker">Рекорд отдельного матча</div><h3>9 голов за игру</h3><p>Тимур Чумаков оформил девять голов в 6-м туре. Самый результативный протокол — 14:17, всего 31 гол. Это рекорды по доступным постам, не отдельная официальная турнирная таблица.</p></article></div>
@@ -278,7 +307,11 @@
 
     <section class="section section-matches" id="matches">
       <div class="section-head"><div><div class="eyebrow">Счёт и протоколы</div><h2>Матчи</h2><p class="section-sub">Открывай карточку — внутри составы, индивидуальные показатели и награды из поста.</p></div><div class="source-pill">9 найденных протоколов <span>·</span> 2–10 туры</div></div>
-      <div class="filter-line" id="match-filters" role="group" aria-label="Фильтр матчей"><button class="filter-tab active" data-filter="all">Все матчи</button><button class="filter-tab" data-filter="2026-10">Октябрь</button><button class="filter-tab" data-filter="2026-11">Ноябрь</button><button class="filter-tab" data-filter="2026-12">Декабрь</button></div>
+      <div class="match-toolbar">
+        <div class="filter-line" id="match-filters" role="group" aria-label="Фильтр матчей по месяцу"><button class="filter-tab active" data-filter="all">Все матчи</button></div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="match-search" type="search" placeholder="Команда или тур…" autocomplete="off"></label>
+      </div>
+      <div class="list-meta"><span id="match-count" aria-live="polite">Матчи</span><button class="clear-query" id="clear-match-filters" type="button" hidden>Сбросить фильтры</button></div>
       <div class="matches-grid" id="matches-grid"></div>
       <div class="mvp-ribbon"><span>✦</span><span>Победителей MVP в 9 найденных протоколах: <b id="mvp-summary">—</b></span></div>
     </section>
@@ -381,7 +414,9 @@
         return bv-av || a.name.localeCompare(b.name,'ru');
       });
       const tbody=document.getElementById('players-body');
-      if(!list.length){tbody.innerHTML='<tr><td colspan="8" class="muted-cell">Игрок не найден.</td></tr>';return;}
+      document.getElementById('player-count').textContent=list.length?`Показано ${list.length} из ${players.length} игроков`:'Игроки не найдены';
+      document.getElementById('clear-player-search').hidden=!q;
+      if(!list.length){tbody.innerHTML='<tr class="empty-row"><td colspan="8" class="muted-cell">Попробуйте другое имя или сбросьте поиск.</td></tr>';return;}
       tbody.innerHTML=list.map((p,i)=>{
         const ix=players.indexOf(p), gp=metric(p,'contributions');
         const winLoss=(p.wins===null&&p.losses===null)?'—':`${fmt(p.wins)} / ${fmt(p.losses)}`;
@@ -390,16 +425,30 @@
           `Отражённые пенальти: ${fmt(p.penaltiesSaved)}`,`Хет-трики: ${fmt(p.hatTricks)}`,`Покеры: ${fmt(p.pokers)}`,`Пента-трики: ${fmt(p.pentaTricks)}`,
           `Матчи с 6 голами: ${fmt(p.sixGoalGames)}`,`с 7: ${fmt(p.sevenGoalGames)}`,`с 8: ${fmt(p.eightGoalGames)}`,`с 9: ${fmt(p.nineGoalGames)}`
         ];
-        return `<tr class="player-row"><td><div class="player-name"><span class="rank">${i+1}</span><span>${esc(p.name)}${p.role==='goalkeeper'?'<span class="keeper"> · ВРТ</span>':''}</span></div></td><td class="num emph">${fmt(p.goals)}</td><td class="num">${fmt(p.assists)}</td><td class="num">${fmt(gp)}</td><td class="num">${winLoss}</td><td class="num">${fmt(p.hatTricks)}</td><td class="num">${fmt(p.pokers)} / ${fmt(p.pentaTricks)}</td><td><button class="expand-btn" data-expand="${ix}" aria-label="Подробная статистика ${esc(p.name)}">+</button></td></tr><tr class="player-detail" id="player-detail-${ix}" hidden><td colspan="8"><div class="detail-chips">${extra.map(v=>`<span class="detail-chip">${esc(v)}</span>`).join('')}</div></td></tr>`;
+        return `<tr class="player-row"><td><div class="player-name"><span class="rank">${i+1}</span><span>${esc(p.name)}${p.role==='goalkeeper'?'<span class="keeper"> · ВРТ</span>':''}</span></div></td><td data-label="Голы" class="num emph">${fmt(p.goals)}</td><td data-label="Ассисты" class="num">${fmt(p.assists)}</td><td data-label="Гол + пас" class="num">${fmt(gp)}</td><td data-label="Победы / поражения" class="num">${winLoss}</td><td data-label="Хет-трики" class="num">${fmt(p.hatTricks)}</td><td data-label="Покеры / пента-трики" class="num">${fmt(p.pokers)} / ${fmt(p.pentaTricks)}</td><td class="player-expand"><button class="expand-btn" data-expand="${ix}" aria-expanded="false" aria-controls="player-detail-${ix}" aria-label="Подробная статистика ${esc(p.name)}">+</button></td></tr><tr class="player-detail" id="player-detail-${ix}" hidden><td colspan="8"><div class="detail-chips">${extra.map(v=>`<span class="detail-chip">${esc(v)}</span>`).join('')}</div></td></tr>`;
       }).join('');
       tbody.querySelectorAll('[data-expand]').forEach(btn=>btn.addEventListener('click',()=>{
-        const row=document.getElementById(`player-detail-${btn.dataset.expand}`); row.hidden=!row.hidden; btn.textContent=row.hidden?'+':'−';
+        const row=document.getElementById(`player-detail-${btn.dataset.expand}`);
+        row.hidden=!row.hidden;
+        btn.textContent=row.hidden?'+':'−';
+        btn.setAttribute('aria-expanded',String(!row.hidden));
       }));
     }
     leaders(); renderPlayers();
     document.getElementById('player-search').addEventListener('input',renderPlayers);
+    document.getElementById('clear-player-search').addEventListener('click',()=>{
+      document.getElementById('player-search').value='';
+      renderPlayers();
+      document.getElementById('player-search').focus();
+    });
     document.querySelectorAll('.sort-tab').forEach(btn=>btn.addEventListener('click',()=>{
-      sortKey=btn.dataset.sort; document.querySelectorAll('.sort-tab').forEach(b=>b.classList.toggle('active',b===btn)); renderPlayers();
+      sortKey=btn.dataset.sort;
+      document.querySelectorAll('.sort-tab').forEach(b=>{
+        const active=b===btn;
+        b.classList.toggle('active',active);
+        b.setAttribute('aria-pressed',String(active));
+      });
+      renderPlayers();
     }));
 
     function awardsHtml(a){
@@ -414,10 +463,32 @@
       }).join('')}</div>`;
     }
     let activeMatchFilter='all';
+    const matchFilterRoot=document.getElementById('match-filters');
+    const matchSearch=document.getElementById('match-search');
+    const matchCount=document.getElementById('match-count');
+    const clearMatchFilters=document.getElementById('clear-match-filters');
+    const matchMonths=[...new Set(matches.map(m=>m.date.slice(0,7)))].sort().reverse();
+    function monthLabel(key){
+      const label=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(`${key}-01T12:00:00`));
+      return label.charAt(0).toLocaleUpperCase('ru')+label.slice(1);
+    }
+    function renderMatchFilters(){
+      const buttons=[`<button class="filter-tab ${activeMatchFilter==='all'?'active':''}" data-filter="all" aria-pressed="${activeMatchFilter==='all'}">Все · ${matches.length}</button>`,
+        ...matchMonths.map(month=>`<button class="filter-tab ${activeMatchFilter===month?'active':''}" data-filter="${month}" aria-pressed="${activeMatchFilter===month}">${esc(monthLabel(month))} · ${matches.filter(m=>m.date.startsWith(month)).length}</button>`)
+      ];
+      matchFilterRoot.innerHTML=buttons.join('');
+    }
     function renderMatches(){
-      const filtered=[...matches].sort((a,b)=>b.round-a.round).filter(m=>activeMatchFilter==='all'||m.date.startsWith(activeMatchFilter));
+      const q=matchSearch.value.trim().toLocaleLowerCase('ru');
+      const filtered=[...matches].sort((a,b)=>b.round-a.round).filter(m=>{
+        const monthMatches=activeMatchFilter==='all'||m.date.startsWith(activeMatchFilter);
+        const searchText=`${m.teamA} ${m.teamB} ${m.dateLabel} ${m.round} тур ${m.scoreA}:${m.scoreB}`.toLocaleLowerCase('ru');
+        return monthMatches&&(!q||searchText.includes(q));
+      });
+      matchCount.textContent=`Показано ${filtered.length} из ${matches.length} матчей`;
+      clearMatchFilters.hidden=activeMatchFilter==='all'&&!q;
       const root=document.getElementById('matches-grid');
-      if(!filtered.length){root.innerHTML='<div class="empty-state">В этом месяце протоколов нет.</div>';return;}
+      if(!filtered.length){root.innerHTML=`<div class="empty-state">${q?'Ничего не найдено. Проверьте запрос или сбросьте фильтры.':'В этом месяце протоколов нет.'}</div>`;return;}
       root.innerHTML=filtered.map(m=>{
         const isLatest=m.round===latestMatch.round;
         const status=m.shootout?`<span class="pill lime">${esc(m.shootout)}</span>`:(isLatest?'<span class="pill lime">Последний результат</span>':'<span class="pill">Финальный счёт</span>');
@@ -426,10 +497,23 @@
         return `<article class="match-card ${isLatest?'latest':''}"><div class="match-main"><div class="match-head"><div class="round-label"><span class="round-no">${String(m.round).padStart(2,'0')}</span> тур</div><span class="match-date">${esc(m.dateLabel)}</span></div><div class="scoreline"><div class="team-label"><span class="color-dot" style="background:${m.colorA==='red'?'var(--red)':'var(--blue)'}"></span>${esc(m.teamA)}</div><div class="score">${m.scoreA}<span>:</span>${m.scoreB}</div><div class="team-label right">${esc(m.teamB)}<span class="color-dot" style="background:${m.colorB==='blue'?'var(--blue)':'var(--red)'}"></span></div></div><div class="match-status">${status}</div></div>${awardsHtml(m.awards||{})}<details class="match-details"><summary>Игроки и заметки</summary>${lines}${note}<div class="match-source"><a href="${linkFor(m.source)}" target="_blank" rel="noopener">Пост #${m.source} в Telegram ↗</a></div></details></article>`;
       }).join('');
     }
+    renderMatchFilters();
     renderMatches();
-    document.querySelectorAll('.filter-tab').forEach(btn=>btn.addEventListener('click',()=>{
-      activeMatchFilter=btn.dataset.filter; document.querySelectorAll('.filter-tab').forEach(b=>b.classList.toggle('active',b===btn)); renderMatches();
-    }));
+    matchFilterRoot.addEventListener('click',event=>{
+      const button=event.target.closest('[data-filter]');
+      if(!button)return;
+      activeMatchFilter=button.dataset.filter;
+      renderMatchFilters();
+      renderMatches();
+    });
+    matchSearch.addEventListener('input',renderMatches);
+    clearMatchFilters.addEventListener('click',()=>{
+      activeMatchFilter='all';
+      matchSearch.value='';
+      renderMatchFilters();
+      renderMatches();
+      matchSearch.focus();
+    });
 
     const mvpCounts={};
     matches.forEach(m=>{if(m.awards?.mvp){const name=m.awards.mvp.split('—')[0].trim();mvpCounts[name]=(mvpCounts[name]||0)+1;}});
