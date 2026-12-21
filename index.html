@@ -158,6 +158,13 @@
     .mvp-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:11px}
     .mvp-row span{color:#c7d2c9}.mvp-row b{color:var(--lime)}
     .record-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+    .archive-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+    .archive-stat{min-width:0;padding:15px 17px;border:1px solid rgba(117,183,255,.16);border-radius:15px;background:linear-gradient(145deg,rgba(117,183,255,.045),rgba(255,255,255,.012))}
+    .archive-stat-label{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .archive-stat strong{display:block;margin:9px 0 4px;color:var(--text);font-size:17px;line-height:1.2;letter-spacing:-.035em}
+    .archive-stat>span:last-child{color:var(--muted-2);font-size:10px}
+    .legacy-highlights p+p{margin-top:5px}
+    .archive-disclaimer{margin:14px 0 0;padding:12px 15px;border-left:2px solid rgba(117,183,255,.45);background:rgba(117,183,255,.035);color:var(--muted);font-size:10px;line-height:1.65}
     .history-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:14px;margin-bottom:14px}
     .legacy-card{position:relative;min-height:260px;padding:22px;border:1px solid rgba(117,183,255,.19);border-radius:19px;overflow:hidden;background:radial-gradient(380px 220px at 100% 0%,rgba(117,183,255,.12),transparent 67%),linear-gradient(145deg,rgba(22,45,57,.55),rgba(10,19,14,.76))}
     .legacy-card .card-kicker{color:var(--blue)}
@@ -195,8 +202,8 @@
     .footer{border-top:1px solid var(--line);padding:19px 0 28px;color:var(--muted-2);font-size:10px}
     .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
     .footer b{color:#bfcbbf}.footer a{color:var(--lime);font-weight:750}
-    @media(max-width:900px){.navlinks{gap:14px}.hero{grid-template-columns:1fr .8fr;gap:16px}.metrics{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr}.mvp-section{grid-template-columns:1fr}}
-    @media(max-width:680px){.wrap{width:min(100% - 28px,1220px)}.topbar-inner{height:62px}.navlinks{display:none}.brand{font-size:15px}.channel-link{padding:8px 10px;font-size:10px}.hero{grid-template-columns:1fr;padding:43px 0 34px;min-height:auto}.hero-copy>p{font-size:14px}.hero-visual{min-height:260px;margin-top:4px}.hero-visual:before{inset:6% 4% 4%}.pitch{inset:12% 7% 8% 9%}.score-poster{width:min(310px,73%)}.floating-tag{right:4%;top:9%}.metrics{gap:8px;padding-bottom:60px}.metric{min-height:116px;padding:15px}.metric strong{font-size:28px}.metric p{font-size:10px}.notice{margin-top:-28px;margin-bottom:65px}.section{padding-bottom:66px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.source-pill{align-self:flex-start}.leader-cards{grid-template-columns:1fr;gap:8px}.leader-card{min-height:92px}.leader-card strong{font-size:23px}.table-toolbar{align-items:stretch;flex-direction:column}.searchbox{min-width:0}.matches-grid{grid-template-columns:1fr}.match-main{padding:14px}.award-grid{padding-inline:14px}.match-details{padding-inline:14px}.history-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}.method{padding:17px;gap:13px}.method ul{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-head p{text-align:left}}
+    @media(max-width:900px){.navlinks{gap:14px}.hero{grid-template-columns:1fr .8fr;gap:16px}.metrics{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:1fr 1fr}.archive-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.method{grid-template-columns:1fr}.mvp-section{grid-template-columns:1fr}}
+    @media(max-width:680px){.wrap{width:min(100% - 28px,1220px)}.topbar-inner{height:62px}.navlinks{display:none}.brand{font-size:15px}.channel-link{padding:8px 10px;font-size:10px}.hero{grid-template-columns:1fr;padding:43px 0 34px;min-height:auto}.hero-copy>p{font-size:14px}.hero-visual{min-height:260px;margin-top:4px}.hero-visual:before{inset:6% 4% 4%}.pitch{inset:12% 7% 8% 9%}.score-poster{width:min(310px,73%)}.floating-tag{right:4%;top:9%}.metrics{gap:8px;padding-bottom:60px}.metric{min-height:116px;padding:15px}.metric strong{font-size:28px}.metric p{font-size:10px}.notice{margin-top:-28px;margin-bottom:65px}.section{padding-bottom:66px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.source-pill{align-self:flex-start}.leader-cards{grid-template-columns:1fr;gap:8px}.leader-card{min-height:92px}.leader-card strong{font-size:23px}.table-toolbar{align-items:stretch;flex-direction:column}.searchbox{min-width:0}.matches-grid{grid-template-columns:1fr}.match-main{padding:14px}.award-grid{padding-inline:14px}.match-details{padding-inline:14px}.history-grid{grid-template-columns:1fr}.archive-summary{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}.method{padding:17px;gap:13px}.method ul{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-head p{text-align:left}}
     @media(max-width:390px){.month-grid{grid-template-columns:1fr}.score{font-size:24px}.team-label{font-size:11px}.poster-result{font-size:34px}.sort-tab{padding:7px 9px;font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
@@ -205,7 +212,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="ЖДФ — на главную"><span class="brand-mark">ЖДФ</span><span>ДВОРОВЫЙ ФУТБОЛ<small>АРХИВ · СТАТИСТИКА · РЕЗУЛЬТАТЫ</small></span></a>
-      <nav class="navlinks" aria-label="Основная навигация"><a href="#players">Игроки</a><a href="#matches">Матчи</a><a href="#history">История</a><a href="#sources">Источники</a></nav>
+      <nav class="navlinks" aria-label="Основная навигация"><a href="#players">ЖДФ2 · игроки</a><a href="#matches">Матчи</a><a href="#jdf1">ЖДФ1 · архив</a><a href="#sources">Источники</a></nav>
       <a class="channel-link" href="https://t.me/kingmanavto" target="_blank" rel="noopener">Канал Telegram <span class="arrow">↗</span></a>
     </div>
   </header>
@@ -216,7 +223,7 @@
         <div class="eyebrow"><span class="dot"></span> Жизнь дворового футбола · табло</div>
         <h1 id="main-title">ЖДФ2<br><span>в цифрах.</span></h1>
         <p>Результаты, бомбардиры, ассисты и футбольная история — в одном месте, без прокрутки сотен постов.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#matches">Смотреть матчи <span class="arrow">↓</span></a><a class="btn btn-quiet" href="#players">Таблица игроков <span class="arrow">↘</span></a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#matches">Смотреть матчи <span class="arrow">↓</span></a><a class="btn btn-quiet" href="#players">Таблица ЖДФ2 <span class="arrow">↘</span></a><a class="btn btn-quiet" href="#jdf1">Открыть архив ЖДФ1 <span class="arrow">↘</span></a></div>
         <div class="hero-meta"><span class="live-dot"></span><span>Последний опубликованный протокол — 10-й тур</span><span>·</span><span>20.12.2026</span></div>
       </div>
       <div class="hero-visual" aria-label="Счёт последнего матча">
@@ -264,14 +271,28 @@
       <div class="mvp-ribbon"><span>✦</span><span>Победителей MVP в 9 найденных протоколах: <b id="mvp-summary">—</b></span></div>
     </section>
 
-    <section class="section" id="history">
-      <div class="section-head"><div><div class="eyebrow">До ЖДФ2</div><h2>Архив и рекорды</h2><p class="section-sub">Старый формат отделён от нового: в канале отдельно объявляли обнуление статистики.</p></div></div>
-      <div class="history-grid">
-        <article class="legacy-card"><div class="card-kicker">Последний матч старой ЖДФ</div><h3>Старая глава — отдельная история</h3><p>Канал отмечает период матчей старого формата: 01.09.2024 — 17.09.2026. Последний опубликованный матч был сыгран 12 сентября 2026 года.</p><div class="legacy-score"><span>АРГЕНТИНА</span><span class="score-old">7 <small>:</small> 3</span><span>ИСПАНИЯ</span></div><p>Влад Митюков — 3 гола + ассист; Ярик Гербутов — лучший вратарь матча.</p><div class="legacy-foot"><span>Финальный протокол · пост #1038</span><a href="https://t.me/kingmanavto/1038" target="_blank" rel="noopener">Открыть ↗</a></div></article>
-        <article class="archive-card"><div class="archive-card-head"><div><div class="card-kicker">Старая ЖДФ · голы за карьеру</div><h3>Рекордсмены по голам</h3></div><span class="date-badge">срез 01.06.2025</span></div><div class="history-table" id="all-time-list"></div><a class="archive-source" href="https://t.me/kingmanavto/743" target="_blank" rel="noopener">Исходный пост #743 ↗</a></article>
+    <section class="section" id="jdf1" aria-labelledby="jdf1-title">
+      <div class="section-head">
+        <div><div class="eyebrow">Архив первой эпохи</div><h2 id="jdf1-title">ЖДФ1</h2><p class="section-sub">Завершённый формат до перезапуска статистики. Архивные данные показаны отдельно от ЖДФ2.</p></div>
+        <div class="source-pill">Период <span id="jdf1-period">01.09.2024 — 17.09.2026</span> · <a id="jdf1-period-source" href="https://t.me/kingmanavto/1039" target="_blank" rel="noopener">объявление ↗</a></div>
       </div>
-      <div class="monthly-head"><h3>Бомбардиры по месяцам</h3><p>Сводки, которые нашлись в открытых постах. Это архивные срезы старого формата.</p></div>
+      <div class="archive-summary" aria-label="Кратко об архиве ЖДФ1">
+        <article class="archive-stat"><span class="archive-stat-label">Последний опубликованный матч</span><strong id="jdf1-final-score">Аргентина 7:3 Испания</strong><span id="jdf1-final-date">12 сентября 2026</span></article>
+        <article class="archive-stat"><span class="archive-stat-label">Лидер карьерного среза</span><strong id="jdf1-career-leader">Влад · 2 788</strong><span id="jdf1-career-date">по посту от 1 июня 2025</span></article>
+        <article class="archive-stat"><span class="archive-stat-label">Что сохранилось</span><strong id="jdf1-snapshot-count">10 игроков · 6 месяцев</strong><span>отдельные архивные публикации</span></article>
+      </div>
+      <div class="history-grid">
+        <article class="legacy-card" id="jdf1-final-card" aria-label="Финальный матч ЖДФ1">
+          <div class="card-kicker">Финальный матч ЖДФ1 · 12 сентября 2026</div><h3>Последний протокол старого формата</h3><p>Период ЖДФ1: 01.09.2024 — 17.09.2026.</p>
+          <div class="legacy-score"><span>АРГЕНТИНА</span><span class="score-old">7 <small>:</small> 3</span><span>ИСПАНИЯ</span></div>
+          <div class="legacy-highlights"><p>Влад Митюков — хет-трик и ассист (3+1).</p><p>Ярик Гербутов — лучший вратарь матча.</p></div>
+          <div class="legacy-foot"><span>Финальный протокол · пост #1038</span><a href="https://t.me/kingmanavto/1038" target="_blank" rel="noopener">Открыть ↗</a></div>
+        </article>
+        <article class="archive-card"><div class="archive-card-head"><div><div class="card-kicker">ЖДФ1 · голы за карьеру</div><h3>Рекордсмены по голам</h3></div><span class="date-badge">срез 01.06.2025</span></div><div class="history-table" id="all-time-list"></div><a class="archive-source" href="https://t.me/kingmanavto/743" target="_blank" rel="noopener">Исходный пост #743 ↗</a></article>
+      </div>
+      <div class="monthly-head"><h3>Бомбардиры ЖДФ1 по месяцам</h3><p>Только найденные сводки старого формата; это не полный сезонный реестр.</p></div>
       <div class="month-grid" id="month-grid"></div>
+      <p class="archive-disclaimer">Архив ЖДФ1 собран из отдельных доступных публикаций: здесь нет полного протокола каждого матча. Карьерные и месячные срезы не складываются и не сравниваются напрямую со статистикой ЖДФ2.</p>
     </section>
 
     <section class="method" id="sources"><div><div class="card-kicker">Как собрана страница</div><h3>Цифры — с привязкой к постам</h3></div><ul id="method-list"></ul></section>
@@ -376,11 +397,24 @@
     const topCount=mvpRows[0]?.[1]||0;
     document.getElementById('mvp-summary').textContent=mvpRows.filter(x=>x[1]===topCount).map(x=>`${x[0]} (${x[1]})`).join(' · ');
 
+    const oldEra=DATA.oldEraFinal;
+    const careerSnapshot=DATA.allTimeSnapshot;
+    const oldEraPeriod=document.getElementById('jdf1-period');
+    oldEraPeriod.textContent=oldEra.period;
+    document.getElementById('jdf1-period-source').href=linkFor(oldEra.periodSource);
+    document.getElementById('jdf1-final-score').textContent=`${oldEra.teamA} ${oldEra.scoreA}:${oldEra.scoreB} ${oldEra.teamB}`;
+    document.getElementById('jdf1-final-date').textContent=oldEra.dateLabel;
+    document.getElementById('jdf1-career-leader').textContent=`${careerSnapshot.players[0].name} · ${careerSnapshot.players[0].goals.toLocaleString('ru-RU')}`;
+    document.getElementById('jdf1-career-date').textContent=`срез на ${new Date(`${careerSnapshot.date}T00:00:00`).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}`;
+    document.getElementById('jdf1-snapshot-count').textContent=`${careerSnapshot.players.length} игроков · ${DATA.monthlyLeaderboards.length} месяцев`;
+    document.getElementById('jdf1-final-card').innerHTML=`<div class="card-kicker">Финальный матч ЖДФ1 · ${esc(oldEra.dateLabel)}</div><h3>Последний протокол старого формата</h3><p>Период ЖДФ1: ${esc(oldEra.period)}.</p><div class="legacy-score"><span>${esc(oldEra.teamA)}</span><span class="score-old">${oldEra.scoreA} <small>:</small> ${oldEra.scoreB}</span><span>${esc(oldEra.teamB)}</span></div><div class="legacy-highlights">${oldEra.highlights.map(item=>`<p>${esc(item)}</p>`).join('')}</div><div class="legacy-foot"><span>Финальный протокол · пост #${oldEra.source}</span><a href="${linkFor(oldEra.source)}" target="_blank" rel="noopener">Открыть ↗</a></div>`;
+
     document.getElementById('all-time-list').innerHTML=DATA.allTimeSnapshot.players.map((p,i)=>`<div class="history-row"><span class="place">${String(i+1).padStart(2,'0')}</span><span class="name">${esc(p.name)}</span><span class="goals">${p.goals.toLocaleString('ru-RU')}</span></div>`).join('');
     document.getElementById('month-grid').innerHTML=DATA.monthlyLeaderboards.map(m=>`<article class="month-card"><div class="month-title"><span>${esc(m.month)}</span><a href="${linkFor(m.source)}" target="_blank" rel="noopener">#${m.source} ↗</a></div>${m.leaders.map((p,i)=>`<div class="month-leader"><span class="place">${i+1}</span><span class="who">${esc(p.name)}</span><span class="g">${p.goals}</span></div>`).join('')}</article>`).join('');
     const methodItems=[...DATA.notes,
       `Из публичного веб-превью канала обработано ${DATA.publicPostsSeen} доступных публикаций с ID ${DATA.postIdRange[0]}–${DATA.postIdRange[1]}; в истории есть пропуски.`,
-      `Сумма ${goalTotal} голов рассчитана только по ${matches.length} опубликованным счетам ЖДФ2.`
+      `Сумма ${goalTotal} голов рассчитана только по ${matches.length} опубликованным счетам ЖДФ2.`,
+      'Архив ЖДФ1 содержит только найденные отдельные срезы и финальный протокол, а не полный список матчей.'
     ];
     document.getElementById('method-list').innerHTML=methodItems.map(n=>`<li>${esc(n)}</li>`).join('');
   </script>
